@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Be My Valentine 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --pink:#ff6fa9; --red:#ff4d6d; --bg:#fff0f6; --card:#ffffff; --text:#2a2a2a; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+    background: radial-gradient(circle at 20% 20%, #ffe0ef, #fff8fb 50%, #ffe9f3 100%);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  /* floating hearts */
+  .heart {
+    position: fixed; width: 16px; height: 16px;
+    background: var(--red); transform: rotate(45deg); opacity: .7; border-radius: 2px;
+    animation: float 8s linear infinite;
+  }
+  .heart:before, .heart:after {
+    content: ""; position: absolute; width: 16px; height: 16px;
+    background: var(--red); border-radius: 50%;
+  }
+  .heart:before { left: -8px; top: 0; }
+  .heart:after { top: -8px; left: 0; }
+  @keyframes float {
+    from { transform: translateY(100vh) rotate(45deg); }
+    to   { transform: translateY(-20vh) rotate(45deg); }
+  }
+
+  .container {
+    width: min(680px, 92vw);
+    background: var(--card);
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(255,105,180,.25);
+    text-align: center;
+    position: relative;
+  }
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(28px, 6vw, 48px);
+    color: var(--red);
+    margin: 8px 0 6px;
+    letter-spacing: .5px;
+  }
+  p.lead { color: #444; font-size: clamp(16px, 3.5vw, 20px); margin: 0 0 16px; }
+
+  .buttons { margin-top: 18px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  button {
+    border: 0; padding: 14px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 18px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  #yesBtn {
+    background: linear-gradient(135deg, var(--pink), var(--red)); color: #fff;
+    box-shadow: 0 8px 16px rgba(255,77,109,.35);
+  }
+  #yesBtn:hover { transform: translateY(-2px) scale(1.03); }
+  #noBtn { background: #fff; color: var(--red); border: 2px solid var(--red); position: relative; }
+  #noBtn.moving { position: absolute; }
+
+  .hidden { display: none; }
+  .sticker { font-size: 90px; line-height: 1; }
+  .success { margin-top: 16px; }
+  .success h2 { margin: 8px 0 4px; color: var(--pink); font-size: clamp(22px, 5vw, 34px); }
+  .success p { color: #333; font-size: clamp(16px, 4vw, 20px); }
+
+  .footer { margin-top: 18px; color: #777; font-size: 13px; }
+  a { color: var(--red); text-decoration: none; border-bottom: 1px dashed rgba(255,77,109,.5); }
+</style>
+</head>
+<body>
+<!-- floating hearts -->
+<script>
+  for (let i=0;i<20;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=(6+Math.random()*6)+'s';
+    h.style.opacity=(.4+Math.random()*.6);
+    h.style.transform='translateY('+(100+Math.random()*50)+'vh) rotate(45deg)';
+    document.body.appendChild(h);
+  }
+</script>
+
+<div class="container">
+  <h1>Will you be my Valentine? 💖</h1>
+  <p class="lead">I promise endless chai, cuddles, and cheesy memes! 😸</p>
+
+  <div class="buttons" id="btnRow">
+    <button id="yesBtn">Yes! 💘</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div id="success" class="success hidden" aria-live="polite">
+    <div class="sticker" aria-hidden="true">😻</div>
+    <!-- Prefer a sticker image? Replace the line above with your own URL:
+    <img class="sticker" src="PUT_YOUR_CAT_STICKER_URL_HERE.png" alt="Cute cat with hearts" style="width:160px;height:auto;">
+    -->
+    <h2>Yeayyy! 🎉</h2>
+    <p>Yunubii is so happy ❤️</p>
+  </div>
+
+  <div class="footer">Made with ❤️ by <span id="byName">Yunubii</span></div>
+</div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const btnRow = document.getElementById('btnRow');
+  const success = document.getElementById('success');
+
+  function moveNo() {
+    const container = document.querySelector('.container');
+    const rect = container.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    noBtn.classList.add('moving');
+
+    const pad = 10;
+    const maxX = rect.width - btnRect.width - pad;
+    const maxY = rect.height - btnRect.height - pad;
+    const x = Math.max(pad, Math.random() * maxX);
+    const y = Math.max(pad, Math.random() * maxY);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  noBtn.addEventListener('mouseenter', moveNo);
+  noBtn.addEventListener('mousemove', moveNo);
+  noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+
+  yesBtn.addEventListener('click', () => {
+    btnRow.classList.add('hidden');
+    success.classList.remove('hidden');
+    // Extra hearts when he clicks Yes
+    for (let i=0;i<16;i++){
+      const h=document.createElement('div'); h.className='heart'; h.style.left=Math.random()*100+'vw';
+      h.style.animationDuration=(4+Math.random()*4)+'s';
+      h.style.opacity=(.6+Math.random()*.4);
+      document.body.appendChild(h);
+    }
+  });
+</script>
+</body>
+</html>
